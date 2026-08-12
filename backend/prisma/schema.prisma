@@ -14,10 +14,10 @@ model ParkingSpot {
 }
 
 model Booking {
-  id           Int         @id @default(autoincrement())
-  applicant    String
-  startTime    DateTime
-  endTime      DateTime
-  spotId       Int
-  parkingSpot  ParkingSpot @relation(fields: [spotId], references: [id])
+  id             Int         @id @default(autoincrement())
+  licensePlate   String
+  startTime      DateTime
+  endTime        DateTime
+  parkingSpotId  Int
+  parkingSpot    ParkingSpot @relation(fields: [parkingSpotId], references: [id])
 }

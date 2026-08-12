@@ -27,7 +27,7 @@ services:
       - db
     # Ez a parancs biztosítja, hogy induláskor a séma szinkronizálódik az adatbázissal
     command: >
-      sh -c "npx prisma db push && npm run dev"
+      sh -c "npx prisma generate && npx prisma db push && npx prisma db seed && npm run dev"
     # Opcionális: Ha fejlesztés közben élőben akarod látni a kódváltozásokat a konténerben
     volumes:
       - .:/app

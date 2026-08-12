@@ -1,0 +1,71 @@
+# Változó deklarálása az alap URL-hez (a server.js-ben beállított prefix alapján)
+@baseUrl = http://localhost:5003/parking
+# A seed explicit 1-től induló azonosítókat ad, így ez stabil marad.
+@parkingSpotId = 1
+# A jelenlegi minta foglalás azonosítója.
+@bookingId = 1
+
+### 1. Összes parkolóhely lekérdezése (GET /spots)
+# Futtasd ezt először! A válaszból másolj ki egy parkolóhely numerikus "id"-ját,
+# és ezt illeszd be a lenti "PARKING_SPOT_ID" helyére.
+GET {{baseUrl}}/spots
+Content-Type: application/json
+
+###
+
+### 2. Új foglalás létrehozása (POST /bookings)
+# Cseréld ki a "PARKING_SPOT_ID" értéket egy valós, egész számú parkolóhely azonosítóra!
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "licensePlate": "ABC-123",
+  "startTime": "2026-09-01T08:00:00Z",
+  "endTime": "2026-09-01T16:00:00Z",
+  "parkingSpotId": {{parkingSpotId}}
+}
+
+###
+
+### 2/B. Ütközés tesztelése (POST /bookings)
+# Futtasd le ezt ugyanazzal a PARKING_SPOT_ID-val. 
+# 409-es Conflict hibát kell kapnod, mert az időpont átfedésben van az előzővel.
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "licensePlate": "ABC-123",
+  "startTime": "2026-09-01T10:00:00Z",
+  "endTime": "2026-09-01T12:00:00Z",
+  "parkingSpotId": {{parkingSpotId}}
+}
+
+###
+
+### 3. Egy adott parkolóhely foglalásainak lekérdezése (GET /spots/:spotId/bookings)
+# Cseréld ki a "PARKING_SPOT_ID" értéket egy egész számú azonosítóra.
+# Itt látnod kell az előbb sikeresen létrehozott foglalást.
+GET {{baseUrl}}/spots/{{parkingSpotId}}/bookings
+Content-Type: application/json
+
+###
+
+### 4. Foglalás frissítése (PUT /bookings/:id)
+# A jelenlegi mintához használd a booking azonosítót.
+PUT {{baseUrl}}/bookings/{{bookingId}}
+Content-Type: application/json
+
+{
+  "licensePlate": "BCA-123",
+  "startTime": "2026-09-02T09:00:00Z",
+  "endTime": "2026-09-02T17:00:00Z",
+  "parkingSpotId": {{parkingSpotId}}
+}
+
+###
+
+### 5. Foglalás törlése (DELETE /bookings/:id)
+# A jelenlegi mintához használd a booking azonosítót.
+# Sikeres törlés esetén 204 No Content választ kell kapnod.
+DELETE {{baseUrl}}/bookings/{{bookingId}}
+Content-Type: application/json

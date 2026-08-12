@@ -4,6 +4,8 @@ node_modules
 
 node_modules/
 
+SESSION_CHANGELOG.md
+
 /generated/prisma
 
 .agents/
