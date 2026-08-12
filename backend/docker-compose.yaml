@@ -1,0 +1,37 @@
+services:
+  # Adatbázis szolgáltatás
+  db:
+    image: postgres:15-alpine
+    container_name: parking_app
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: parking_booking
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # Backend API szolgáltatás
+  backend:
+    build: .
+    container_name: parking_backend
+    restart: unless-stopped
+    ports:
+      - "5003:5003"
+    environment:
+      # A pg adapter és a Prisma számára szükséges kapcsolati string
+      DATABASE_URL: postgresql://postgres:password123@db:5432/parking_booking?schema=public
+      PORT: 5003
+    depends_on:
+      - db
+    # Ez a parancs biztosítja, hogy induláskor a séma szinkronizálódik az adatbázissal
+    command: >
+      sh -c "npx prisma db push && npm run dev"
+    # Opcionális: Ha fejlesztés közben élőben akarod látni a kódváltozásokat a konténerben
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  pgdata:
