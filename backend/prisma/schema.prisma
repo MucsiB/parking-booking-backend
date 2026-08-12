@@ -6,3 +6,18 @@ datasource db {
   provider = "postgresql"
 }
 
+model ParkingSpot {
+  id        Int       @id @default(autoincrement())
+  name      String
+  type      String    @default("standard")
+  bookings  Booking[]
+}
+
+model Booking {
+  id           Int         @id @default(autoincrement())
+  applicant    String
+  startTime    DateTime
+  endTime      DateTime
+  spotId       Int
+  parkingSpot  ParkingSpot @relation(fields: [spotId], references: [id])
+}
