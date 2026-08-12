@@ -1,7 +1,7 @@
 # Változó deklarálása az alap URL-hez (a server.js-ben beállított prefix alapján)
 @baseUrl = http://localhost:5003/parking
 # A seed explicit 1-től induló azonosítókat ad, így ez stabil marad.
-@parkingSpotId = 1
+@parkingSpotId = 2
 # A jelenlegi minta foglalás azonosítója.
 @bookingId = 1
 
@@ -68,4 +68,11 @@ Content-Type: application/json
 # A jelenlegi mintához használd a booking azonosítót.
 # Sikeres törlés esetén 204 No Content választ kell kapnod.
 DELETE {{baseUrl}}/bookings/{{bookingId}}
+Content-Type: application/json
+
+###
+
+### 6. Összes foglalás lekérdezése (GET /bookings)
+# Kilistázza a rendszerben lévő összes foglalást, függetlenül attól, hogy melyik parkolóhelyre szól.
+GET {{baseUrl}}/bookings
 Content-Type: application/json

@@ -151,6 +151,21 @@ router.delete('/bookings/:id', async (req, res) => {
     }
 });
 
+// 6. GET /bookings - Lekéri az összes foglalást
+router.get('/bookings', async (req, res) => {
+    try {
+        const bookings = await prisma.booking.findMany({
+            // Opcionális: Ha szeretnéd látni, hogy melyik foglalás melyik parkolóhelyhez tartozik,
+            // bekapcsolhatod a reláció betöltését:
+            include: { parkingSpot: true }
+        });
+        res.json(bookings);
+    } catch (error) {
+        console.error('Failed to fetch all bookings:', error);
+        res.status(500).json({ error: 'Failed to fetch all bookings' });
+    }
+});
+
 export default router;
 
 
