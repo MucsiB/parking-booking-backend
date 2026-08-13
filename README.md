@@ -1,8 +1,8 @@
-# 🚗 Parking Booking System - Backend API
+# Parking Booking System - Backend API
 
 A containerized backend API for a parking space reservation system.
 
-## 🚀 Tech Stack
+## Tech Stack
 
 Technologies:
 
@@ -12,16 +12,16 @@ Technologies:
 - **ORM:** Prisma
 - **Containerization:** Docker & Docker Compose
 
-## 📋 Documentation
+## Documentation
 
 The documentation separated into specific files within the `docs/` folder:
 
-- [🏗️ System Design](docs/system-design.md) - Architecture, database schema, and technical decisions.
-- [⚙️ API Reference](docs/api-reference.md) - Endpoints, request/response payloads, and status codes.
-- [📖 User Manual](docs/user-manual.md) - Instructions on how to use and interact with the system.
-- [🧠 Decision Log & Reflection](docs/decision-log.md) - Log of design choices, alternatives considered, and a brief reflection on the development process.
+- [System Design](docs/system-design.md) - Architecture, database schema, and technical decisions.
+- [API Reference](docs/api-reference.md) - Endpoints, request/response payloads, and status codes.
+- [User Manual](docs/user-manual.md) - Instructions on how to use and interact with the system.
+- [Decision Log & Reflection](docs/decision-log.md) - Log of design choices, alternatives considered, and a brief reflection on the development process.
 
-## 🛠️ Quick Start
+## Quick Start
 
 To start the system, ensure you have Docker installed and run the following command in the project root:
 
