@@ -1,4 +1,4 @@
-# 📖 User Manual
+# User Manual
 
 This is a backend-only application, there is no graphical user interface (GUI). Instead, can interact with the system using Docker and Visual Studio Code.
 
