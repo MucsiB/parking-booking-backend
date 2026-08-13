@@ -1,10 +1,10 @@
-# ⚙️ API Reference
+# API Reference
 
 **Base URL:** `http://localhost:5003/parking`
 
 ---
 
-## 🅿️ Parking Spots
+## Parking Spots
 
 ### `GET /spots`
 
@@ -16,7 +16,7 @@ Returns all bookings associated with a specific parking spot ID.
 
 ---
 
-## 📅 Bookings
+## Bookings
 
 ### `GET /bookings`
 
