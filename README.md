@@ -17,7 +17,7 @@ Technologies:
 The documentation separated into specific files within the `docs/` folder:
 
 - [System Design](docs/system-design.md) - Architecture, database schema, and technical decisions.
-- [API Reference](docs/api-reference.md) - Endpoints, request/response payloads, and status codes.
+- [API Reference](docs/api-description.md) - Endpoints, request/response payloads, and status codes.
 - [User Manual](docs/user-manual.md) - Instructions on how to use and interact with the system.
 - [Decision Log & Reflection](docs/decision-log.md) - Log of design choices, alternatives considered, and a brief reflection on the development process.
 
