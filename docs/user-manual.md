@@ -1,6 +1,7 @@
 # User Manual
 
-This is a backend-only application, there is no graphical user interface (GUI). Instead, can interact with the system using Docker and Visual Studio Code.
+While this project is primarily a backend API, it has been expanded to include a simple, experimental graphical user interface (GUI) for easier testing. 
+You can interact with the system either through this web interface or directly via Visual Studio Code.
 
 ## Starting the Application
 
@@ -27,3 +28,12 @@ These allow you to change target IDs in one place without modifying every single
 
 Sending Requests: Above each HTTP method (e.g., GET, POST), you will see a small, clickable Send Request button provided by the extension.
 Click it to execute the API call, and a new window will open to show the server's response.
+
+
+## Testing via the Web GUI
+
+Once the application is running, you can easily test the core functionalities visually.
+Open your web browser.
+
+Navigate to http://localhost:5003 (or the port specified in your configuration).
+Use the interface to view spots, create bookings, and manage reservations directly.
