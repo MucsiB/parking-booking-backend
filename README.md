@@ -2,6 +2,8 @@
 
 A containerized backend API for a parking space reservation system.
 
+Now expanded with a simple frontend interface.
+
 ## Tech Stack
 
 Technologies:
